@@ -54,7 +54,7 @@
             overflow: clip;
             min-height: 100vh;
             min-height: 100svh;
-            padding: 3.75rem 1rem 5.25rem;
+            padding: 3.75rem 1rem;
         }
 
         .ornament {
@@ -278,35 +278,6 @@
 
         .signature { white-space: nowrap; }
 
-        button {
-            color: inherit;
-            font: inherit;
-            cursor: pointer;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        button:focus-visible { outline: 2px solid #fff3de; outline-offset: 4px; }
-
-        .preview-toggle {
-            position: absolute;
-            bottom: max(1.1rem, env(safe-area-inset-bottom));
-            display: inline-flex;
-            align-items: center;
-            gap: .45rem;
-            padding: .65rem 1rem;
-            min-height: 44px;
-            border: 1px solid #efc88a9e;
-            border-radius: 2rem;
-            color: var(--gold);
-            background: #0a2132;
-            font-size: .73rem;
-            font-weight: 650;
-            letter-spacing: .065em;
-            transition: background-color .18s, color .18s;
-        }
-
-        .preview-toggle:hover { color: #142330; background: var(--gold); }
-
         @keyframes orbit { to { transform: rotate(360deg); } }
         @keyframes snowfall { to { transform: translate(4.5rem, calc(100vh + 20px)); } }
 
@@ -363,7 +334,6 @@
             .snow, .reveal-effects { display: none; }
             .flake, .orbit, .ornament.is-celebrating, .is-celebrating .star,
             .greeting:not([hidden]) { animation: none; }
-            .preview-toggle { transition: none; }
         }
     </style>
 </head>
@@ -412,9 +382,6 @@
             </div>
         </section>
 
-        <button class="preview-toggle" id="preview-toggle" type="button" aria-controls="greeting" aria-expanded="false" hidden>
-            <span aria-hidden="true">✧</span><span id="preview-label">Testuj widok świąt</span>
-        </button>
     </main>
 
     <script>
@@ -422,13 +389,10 @@
         const waiting = document.querySelector('#waiting');
         const countdown = document.querySelector('#countdown');
         const greeting = document.querySelector('#greeting');
-        const previewToggle = document.querySelector('#preview-toggle');
-        const previewLabel = document.querySelector('#preview-label');
         const snow = document.querySelector('#snow');
         const revealEffects = document.querySelector('#reveal-effects');
         const timerValues = ['days', 'hours', 'minutes', 'seconds'].map(id => document.getElementById(id));
         const warsawYear = new Intl.DateTimeFormat('en', { timeZone: 'Europe/Warsaw', year: 'numeric' });
-        let preview = false;
         let lastSeconds;
 
         function christmasWindow(now) {
@@ -445,19 +409,13 @@
         function updateCard() {
             const now = Date.now();
             const { starts, celebrating } = christmasWindow(now);
-            if (celebrating) preview = false;
-            const showGreeting = celebrating || preview;
-
-            previewToggle.hidden = celebrating;
-            if (greeting.hidden === showGreeting) {
-                greeting.hidden = !showGreeting;
-                waiting.hidden = showGreeting;
-                ornament.classList.toggle('is-celebrating', showGreeting);
-                previewToggle.setAttribute('aria-expanded', String(showGreeting));
-                previewLabel.textContent = showGreeting ? 'Wróć do odliczania' : 'Testuj widok świąt';
+            if (greeting.hidden === celebrating) {
+                greeting.hidden = !celebrating;
+                waiting.hidden = celebrating;
+                ornament.classList.toggle('is-celebrating', celebrating);
             }
 
-            if (showGreeting) return;
+            if (celebrating) return;
 
             const seconds = Math.ceil((starts - now) / 1000);
             if (seconds === lastSeconds) return;
@@ -469,11 +427,6 @@
             });
             countdown.hidden = false;
         }
-
-        previewToggle.addEventListener('click', () => {
-            preview = !preview;
-            updateCard();
-        });
 
         updateCard();
         window.setInterval(updateCard, 250);
