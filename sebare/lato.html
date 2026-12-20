@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pomocy - Czat międzynarodowy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --text-primary: #ffffff;
+    --text-secondary: rgba(238, 246, 255, 0.82);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+.eco-btn {
+    display: inline-flex; align-items: center; gap: 4px;
+    margin-left: 8px;
+    border: 1px solid rgba(180,220,180,.25);
+    background: rgba(120,200,120,.08);
+    color: rgba(180,230,180,.75);
+    padding: 3px 8px; border-radius: 999px;
+    font-family: 'Outfit', sans-serif; font-size: .6rem; font-weight: 650;
+    letter-spacing: .08em; text-transform: uppercase;
+    cursor: pointer; line-height: 1;
+    transition: background .2s, color .2s, border-color .2s;
+    -webkit-user-select: none; user-select: none;
+}
+.eco-btn:hover { background: rgba(120,200,120,.18); color: #c8f0c8; border-color: rgba(180,230,180,.5); }
+html.eco-on .eco-btn {
+    background: rgba(120,200,120,.28); color: #e8ffe8;
+    border-color: rgba(180,230,180,.7);
+}
+.eco-btn .eco-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; box-shadow: 0 0 4px currentColor; }
+
+.rules-panel {
+    position: absolute; top: 50%; right: 9%;
+    transform: translateY(-50%) perspective(800px) rotateY(-10deg);
+    transform-origin: left center;
+    width: clamp(240px, 18vw, 310px);
+    z-index: 15;
+    display: flex; flex-direction: column;
+    padding: 24px;
+    background: linear-gradient(145deg, rgba(3,7,12,.97) 0%, rgba(12,22,32,.96) 55%, rgba(23,39,52,.94) 100%);
+    border: 1px solid rgba(225,244,255,.30);
+    border-radius: 24px;
+    box-shadow: 0 24px 64px rgba(0,0,0,.58), inset 0 1px 1px rgba(255,255,255,.14);
+    transition: transform .3s ease;
+    isolation: isolate;
+}
+.rules-panel:hover { transform: translateY(-50%) perspective(800px) rotateY(-6deg); }
+
+.rules-header {
+    font-family: 'Playfair Display', serif; font-size: 1.5rem; font-style: italic;
+    margin-bottom: 24px;
+    background: linear-gradient(90deg, #ffffff 0%, #c8eaff 50%, #a9d7f2 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+}
+.rule-item { display: flex; gap: 14px; margin-bottom: 20px; }
+.rule-num {
+    font-size: 1rem; font-weight: 800; min-width: 20px; letter-spacing: .02em;
+    background: linear-gradient(90deg, #b7e4ff 0%, #ffffff 50%, #a9d7f2 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+}
+.rule-content h3 { color: #fff; }
+.rule-content p { font-size: .75rem; font-weight: 300; line-height: 1.5; color: var(--text-secondary); }
+
+.rules-footer {
+    margin-top: auto; padding-top: 18px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    border-top: 1px solid rgba(255,255,255,.08);
+}
+.rules-lang { display: flex; gap: 6px; justify-content: center; }
+.lang-btn {
+    border: 1px solid rgba(220,240,255,.2);
+    background: rgba(220,240,255,.08);
+    color: rgba(255,255,255,.85);
+    padding: 6px 7px; border-radius: 999px;
+    font-family: 'Outfit', sans-serif; font-size: .7rem; font-weight: 650;
+    letter-spacing: .06em; text-transform: uppercase;
+    cursor: pointer; text-decoration: none; line-height: 1;
+}
+.lang-btn.active {
+    background: rgba(190,230,255,.20);
+    border-color: rgba(220,242,255,.62);
+    color: #fff;
+}
+.rule-credit { text-align: right; font-size: .7rem; letter-spacing: 2px; color: rgba(255,255,255,.3); display: flex; align-items: center; }
+
+
+html,body {height:100%; overflow:hidden; background:#123854; font-family:Outfit,Arial,sans-serif;color:white}
+#coast,#surf,#palms,.scene {position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.logo-area {position:absolute;top:59%;left:1vw;width:18vw;transform:translateY(-50%);text-align:center;text-shadow:0 2px 8px #05243b}
+.eyebrow {color:#ffe8b7;text-transform:uppercase;font-size:min(.72vw,1.2vh);letter-spacing:.14em;font-weight:600}
+.logo-text {font:600 min(4.35vw,7.2vh)/1.2 'Playfair Display',Georgia,serif;color:#fff9e9}
+.logo-sub {margin-top:.7em;font-size:min(1.04vw,1.7vh);letter-spacing:.045em}
+.rules-panel {pointer-events:auto;right:clamp(1.25vw,31vw - 365px,5.5vw);width:18.5vw;max-width:320px;max-height:95vh;overflow:auto;scrollbar-width:thin;scrollbar-color:#eaa673 transparent;padding:clamp(12px,1.15vw,22px);background:linear-gradient(155deg,#173b50f5,#062e3feb);border-color:#ffdfaa88;box-shadow:0 12px 35px #18143355}
+.rules-panel {transform:translateY(-50%) perspective(900px) rotateY(-10deg)}
+.rules-panel:hover {transform:translateY(-50%) perspective(900px) rotateY(-6deg)}
+.rules-header,.rule-num {background:none;color:#ffd69a;-webkit-text-fill-color:currentColor}
+.rules-header {margin-bottom:1.7vh}
+.rule-item {gap:8px;margin-bottom:1.65vh}
+.rule-content h3 {font-size:clamp(13px,.96vw,16px);margin-bottom:3px}
+.rule-content p {line-height:1.36;color:#e3eff2}
+.rules-footer {padding-top:12px}
+.rules-lang {width:100%;gap:4px}
+.lang-btn {flex:1;padding:7px 0;text-align:center}
+.lang-btn.active {background:#ffcf91;color:#123445}
+.lang-btn:hover {border-color:#ffcf91}
+.rule-credit {color:#bed7da;margin:auto}
+#toggle {display:none;pointer-events:auto;position:absolute;right:10px;top:10px;background:#082f43;color:#ffdfaa;border:1px solid #ffdfaa88;border-radius:20px;padding:8px 14px;cursor:pointer;z-index:16}
+.spark {position:absolute;height:2px;background:#fff8ce;border-radius:100%;box-shadow:0 0 5px #ffe4a3;animation:flash 3s ease-in-out infinite alternate}
+@keyframes flash {from{opacity:.04;transform:scaleX(.25)}to{opacity:.95;transform:scaleX(1.3)}}
+.eco-on .spark {animation:none;opacity:.35}
+@media(prefers-reduced-motion:reduce){.spark {animation:none;opacity:.35}}
+@media(max-width:1150px){
+  .logo-area {top:8px;left:12px;width:auto;transform:none;text-align:left}
+  .logo-text {font-size:30px}
+  .eyebrow {display:none}
+  .logo-sub {font-size:11px;margin-top:2px}
+  #toggle {display:block}
+  .rules-panel {display:none;width:min(280px,92vw);top:54px;right:10px;max-height:calc(100% - 65px)}
+  .rules-panel.open {display:flex;transform:none}
+}
+</style>
+</head>
+<body>
+<canvas id="coast" aria-hidden="true"></canvas>
+<canvas id="surf" aria-hidden="true"></canvas>
+<canvas id="palms" aria-hidden="true"></canvas>
+<div class="scene">
+    <div class="logo-area">
+        <div class="eyebrow">Czat międzynarodowy</div>
+        <h1 class="logo-text">Pomocy</h1>
+        <div class="logo-sub">Oxat.pl/Pomocy</div>
+    </div>
+    <button id="toggle" aria-expanded="false" aria-controls="rules">Regulamin</button>
+    <aside class="rules-panel" id="rules">
+        <div class="rules-header" id="rulesTitle">Regulamin</div>
+
+        <div class="rule-item"><div class="rule-num">01</div><div class="rule-content"><h3></h3><p></p></div></div>
+        <div class="rule-item"><div class="rule-num">02</div><div class="rule-content"><h3></h3><p></p></div></div>
+        <div class="rule-item"><div class="rule-num">03</div><div class="rule-content"><h3></h3><p></p></div></div>
+        <div class="rule-item"><div class="rule-num">04</div><div class="rule-content"><h3></h3><p></p></div></div>
+        <div class="rule-item"><div class="rule-num">05</div><div class="rule-content"><h3></h3><p></p></div></div>
+
+        <div class="rules-footer">
+            <div class="rules-lang" role="tablist" aria-label="Język regulaminu">
+                <a class="lang-btn active" href="#" data-lang="pl">PL</a>
+                <a class="lang-btn" href="#" data-lang="en">EN</a>
+                <a class="lang-btn" href="#" data-lang="ro">RO</a>
+                <a class="lang-btn" href="#" data-lang="it">IT</a>
+                <a class="lang-btn" href="#" data-lang="es">ES</a>
+            </div>
+            <div class="rule-credit">© POMOCY<button class="eco-btn" id="ecoBtn" type="button" title="Tryb oszczędzania baterii"><span class="eco-dot"></span>ECO</button></div>
+        </div>
+    </aside>
+</div>
+
+<script>
+/* Regulamin */
+var rulesData = {
+    pl: { title: "Regulamin", items: [
+        { h: "Wolność słowa", p: "Możesz swobodnie wyrażać swoje zdanie i pisać w dowolnym języku." },
+        { h: "Wzajemny szacunek", p: "Nie obrażaj ani nie nękaj innych. Unikaj ciągłych prowokacji i nadmiaru wulgaryzmów." },
+        { h: "Szacunek dla ekipy", p: "Szanuj całą ekipę czatu. Lekceważenie jej członków lub podważanie ich autorytetu grozi banem." },
+        { h: "Przejrzystość", p: "Ban na ponad 10 godzin wymaga dowodu w postaci zrzutu ekranu. Godzinny ban go nie wymaga." },
+        { h: "Bezstronność", p: "Nie wolno banować z pobudek osobistych. Kary muszą być sprawiedliwe i bezstronne." }
+    ]},
+    en: { title: "Community Rules", items: [
+        { h: "Freedom of Expression", p: "Feel free to chat and express yourself. All languages are allowed." },
+        { h: "Mutual Respect", p: "Personal insults, excessively vulgar language, constant provocation, or harassment will not be tolerated." },
+        { h: "Respect for the Staff", p: "All staff members must be treated with respect. Disrespect or undermining staff may result in a ban." },
+        { h: "Transparency", p: "Bans longer than 10 hours must be accompanied by screenshot evidence. 1-hour bans are exempt." },
+        { h: "Staff Impartiality", p: "Banning for personal reasons is strictly prohibited. Punishments must be fair and impartial." }
+    ]},
+    ro: { title: "Regulile Comunității", items: [
+        { h: "Libertate de exprimare", p: "Poți discuta liber și să te exprimi. Toate limbile sunt permise." },
+        { h: "Respect reciproc", p: "Insultele personale, limbajul excesiv de vulgar, provocările constante sau hărțuirea nu vor fi tolerate." },
+        { h: "Respect față de staff", p: "Toți membrii staff-ului trebuie tratați cu respect. Disprețul sau subminarea staff-ului poate duce la ban." },
+        { h: "Transparență", p: "Banurile mai lungi de 10 ore trebuie însoțite de dovezi (screenshot). Banurile de 1 oră sunt exceptate." },
+        { h: "Imparțialitatea staff-ului", p: "Banarea din motive personale este strict interzisă. Sancțiunile trebuie să fie corecte și imparțiale." }
+    ]},
+    it: { title: "Regole della Community", items: [
+        { h: "Libertà di espressione", p: "Sentiti liberi di chattare ed esprimervi. Tutte le lingue sono consentite." },
+        { h: "Rispetto reciproco", p: "Insulti personali, linguaggio eccessivamente volgare, provocazioni continue o molestie non saranno tollerati." },
+        { h: "Rispetto per lo staff", p: "Tutti i membri dello staff devono essere trattati con rispetto. Mancanza di rispetto o sabotaggio può portare al ban." },
+        { h: "Trasparenza", p: "I ban superiori a 10 ore devono essere accompagnati da prove (screenshot). I ban di 1 ora sono esenti." },
+        { h: "Imparzialità dello staff", p: "Bannare per motivi personali è severamente vietato. Le punizioni devono essere eque e imparziali." }
+    ]},
+    es: { title: "Reglas de la Comunidad", items: [
+        { h: "Libertad de expresión", p: "Siéntete libre de chatear y expresarte. Se permiten todos los idiomas." },
+        { h: "Respeto mutuo", p: "No se tolerarán insultos personales, lenguaje excesivamente vulgar, provocación constante ni acoso." },
+        { h: "Respeto al staff", p: "Todo el staff debe ser tratado con respeto. La falta de respeto o el sabotaje puede resultar en ban." },
+        { h: "Transparencia", p: "Los bans de más de 10 horas deben ir acompañados de pruebas (capturas). Los bans de 1 hora están exentos." },
+        { h: "Imparcialidad del staff", p: "Está estrictamente prohibido banear por motivos personales. Los castigos deben ser justos e imparciales." }
+    ]}
+};
+
+function applyRulesLang(lang) {
+    if (!rulesData[lang]) lang = "pl";
+    var data = rulesData[lang];
+    document.querySelector(".rules-panel").lang = lang;
+    document.getElementById("rulesTitle").textContent = data.title;
+    var items = document.querySelectorAll(".rules-panel .rule-item");
+    for (var i = 0; i < items.length; i++) {
+        items[i].querySelector("h3").textContent = data.items[i].h;
+        items[i].querySelector("p").textContent = data.items[i].p;
+    }
+    var btns = document.querySelectorAll(".rules-lang .lang-btn");
+    for (var j = 0; j < btns.length; j++) {
+        btns[j].classList.toggle("active", btns[j].getAttribute("data-lang") === lang);
+    }
+}
+document.querySelector(".rules-lang").addEventListener("click", function (e) {
+    var b = e.target.closest(".lang-btn");
+    if (!b) return;
+    e.preventDefault();
+    applyRulesLang(b.getAttribute("data-lang"));
+});
+applyRulesLang("pl");
+const toggle=document.getElementById('toggle'), panel=document.getElementById('rules');
+toggle.onclick=()=>toggle.setAttribute('aria-expanded',panel.classList.toggle('open'));
+document.addEventListener('keydown',e=>{
+    if(e.key==='Escape' && panel.classList.contains('open')) toggle.click();
+});
+const eco=document.getElementById('ecoBtn');
+function setEco(on){
+    document.documentElement.classList.toggle('eco-on',on);
+    eco.setAttribute('aria-pressed',String(on));
+}
+try {setEco(localStorage.getItem('summer-eco')==='1')} catch {setEco(false)}
+eco.onclick=()=>{
+    const on=eco.getAttribute('aria-pressed')!=='true';
+    setEco(on);
+    try {localStorage.setItem('summer-eco',on?'1':'0')} catch {}
+};
+
+const canvas=document.getElementById('coast'), foreground=document.getElementById('palms');
+const surf=document.getElementById('surf'), ctx=surf.getContext('2d');
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+let drawSea, frame, last=0;
+function animate(now=0){
+    cancelAnimationFrame(frame);
+    const paused=still.matches || document.documentElement.classList.contains('eco-on');
+    if(!now || now-last>=32){
+        drawSea(now/1000);
+        last=now;
+    }
+    if(!paused) frame=requestAnimationFrame(animate);
+}
+still.addEventListener('change',()=>animate());
+eco.addEventListener('click',()=>animate());
+function paint(){
+    let c=canvas.getContext('2d');
+    let seed=381;
+    const random=()=> (seed=seed*16807%2147483647)/2147483647;
+    const w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio,2),s=Math.min(w/1440,h/850);
+    canvas.width=w*d; canvas.height=h*d; c.scale(d,d);
+    function gradient(y,end,colors){
+        const g=c.createLinearGradient(0,y,0,end);
+        colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));
+        c.fillStyle=g; c.fillRect(0,y,w,end-y);
+    }
+    function oval(x,y,a,b,color){
+        c.fillStyle=color;c.beginPath();c.ellipse(x,y,a,b,0,0,Math.PI*2);c.fill();
+    }
+    const sun=.135*w, horizon=.45*h;
+    gradient(0,h,['#143864','#985885','#fe8979','#ffce83']);
+    const glow=c.createRadialGradient(sun,.365*h,0,sun,.365*h,.35*h);
+    glow.addColorStop(0,'#fffab7');glow.addColorStop(.28,'#ffb74fa0');glow.addColorStop(1,'#ff934400');
+    c.fillStyle=glow;c.fillRect(0,0,w,h);
+    oval(sun,.365*h,43*s,43*s,'#fffad1');
+    for(let i=0;i<60;i++){
+        const x=random()*w,y=(.17+random()*.27)*h;
+        for(let j=0;j<7;j++) oval(x+random()*120*s,y+random()*6*s,random()*72*s,random()*3*s,'#ffeeb616');
+    }
+    for(let k=0;k<3;k++){
+        c.fillStyle=['#a9536e88','#763e65aa','#302954'][k];
+        c.beginPath();c.moveTo(0,horizon);
+        for(let x=0;x<=w+2;x+=2){
+            const ridge=1+Math.sin(x/w*20+k*3)+.3*Math.sin(x/w*57)+.1*Math.cos(x/w*106);
+            c.lineTo(x,horizon-h*(.04-.012*k)*ridge*Math.min(1,Math.abs(x/w-.135)*9)-random()*s*2);
+        }
+        c.lineTo(w,horizon);c.fill();
+    }
+    gradient(horizon,h,['#f59386','#515787','#164964','#087680','#49beaf','#ffe0ac']);
+    for(let i=0;i<5800;i++){
+        const t=random(),x=random()*w,y=horizon+t*.55*h;
+        oval(x,y,(2+random()*42)*(t+.19)*s,(.4+t*1.6)*s,random()<.5?'#07265024':'#ffe6c51a');
+    }
+    for(let i=0;i<460;i++){
+        const t=random();
+        oval(sun+(random()+random()-1)*(38+140*t)*s,horizon+t*.18*h,random()*17*s,s,'rgba(255,230,141,'+(.82*(1-t))+')');
+    }
+    for(let i=0;i<5;i++){
+        c.fillStyle=['#e6fff6aa','#1c9a9c','#ffffe6','#eab08d','#ffdcaa'][i];
+        c.beginPath();c.moveTo(0,h);
+        for(let x=0;x<w+3;x+=2){
+            c.lineTo(x,h*(.837+.013*i+.045*Math.sin(x/w*5+i*.12)+.008*Math.sin(x/w*19))+random()*3*s);
+        }
+        c.lineTo(w,h);c.fill();
+    }
+    for(let i=0;i<1200;i++) oval(random()*w,h*(.88+.12*random()),random()*2*s,s*.6,'#ad525323');
+    // Cień za napisem
+    const shade=c.createRadialGradient(.1*w,.59*h,0,.1*w,.59*h,Math.min(.17*w,.17*h));
+    shade.addColorStop(0,'#012139de');shade.addColorStop(1,'#01213900');
+    c.fillStyle=shade;c.fillRect(0,0,w,h);
+    // Poruszamy tylko pas morza. Rośliny zostają na pierwszym planie.
+    const texture=document.createElement('canvas');
+    const start=Math.floor(horizon*d), end=Math.floor(.96*h*d);
+    texture.width=canvas.width; texture.height=end-start;
+    texture.getContext('2d').drawImage(canvas,0,-start);
+    surf.width=canvas.width;surf.height=canvas.height;
+    const boatScale=Math.min(w/1040,h/900);
+    drawSea=t=>{
+        const a=Math.round(10*d);
+        ctx.resetTransform();
+        const step=Math.max(2,Math.round(3*d));
+        for(let y=0;y<texture.height;y+=step){
+            const r=y/texture.height;
+            const dx=Math.round(d*(2+5*r)*(Math.sin(y/d*.069-t*1.6)+.4*Math.cos(y/d*.15-t*2.2)));
+            const sample=Math.min(y,texture.height-step);
+            ctx.drawImage(texture,a+dx,sample,texture.width-2*a,step,0,start+sample,texture.width,step);
+        }
+        ctx.setTransform(d,0,0,d,0,0);
+        // Grzbiety fal przesuwają się ku plaży.
+        for(let i=0;i<8;i++){
+            const phase=(i+t*.36)%8/8;
+            ctx.beginPath();
+            for(let x=0;x<=w+7;x+=7){
+                const y=h*(.459+.36*phase+.032*phase*Math.sin(x/w*5)+.003*Math.sin(x/47-t*1.4+i)+.002*Math.sin(x/23+t));
+                ctx.lineTo(x,y);
+            }
+            ctx.strokeStyle='rgba(195,255,247,'+(.34*Math.sin(phase*Math.PI))+')';
+            ctx.lineWidth=.6+phase*1.8;
+            ctx.setLineDash([17,11,45,24,7,30,68,31]);
+            ctx.lineDashOffset=-t*(9+i);
+            ctx.stroke();
+        }
+        ctx.setLineDash([]);
+        ctx.save();
+        ctx.translate(w*(.10+.046*Math.sin(t*.21)),h*.79+boatScale*3*Math.sin(t*2.1));
+        ctx.scale(boatScale,boatScale);
+        for(let i=0;i<9;i++){
+            ctx.fillStyle=i%2?'#ffde984a':'#092e4966';
+            ctx.fillRect(-50+i*5+Math.sin(t*3+i)*8,3+i*3,98-i*10,1.8);
+        }
+        ctx.rotate(.055*Math.sin(t*2.1+.8));
+        function shape(path,color){
+            ctx.fillStyle=color;ctx.fill(new Path2D(path));
+        }
+        shape('M-3 -94 H0 V-10 H-3Z','#493548');
+        shape('M0 -94 L23 -89 L0 -84Z','#ff664c');
+        shape('M-6 -86 Q-39 -61 -51 -22 L-6 -18Z','#fff2c9');
+        shape('M-6 -51 L-40 -46 Q-44 -39 -46 -34 L-6 -38Z','#f97355');
+        shape('M4 -77 Q35 -48 49 -20 L4 -18 Q16 -40 4 -77Z','#ffaf52');
+        shape('M-24 -13 L-17 -22 H9 L21 -13Z','#f9e3be');
+        shape('M-57 -15 Q0 -10 59 -17 L40 -2 Q0 3 -43 -2Z','#102e48');
+        shape('M-57 -15 Q0 -10 59 -17 L54 -13 Q0 -6 -54 -11Z','#fff3cd');
+        ctx.restore();
+    };
+    animate();
+    foreground.width=canvas.width;foreground.height=canvas.height;
+    c=foreground.getContext('2d');c.scale(d,d);
+    function palm(x,y,scale,flip){
+        c.save();c.translate(x,y);c.scale(flip*scale,scale);
+        c.fillStyle='#10283b';
+        c.beginPath();c.moveTo(-8,0);c.quadraticCurveTo(-150,280,-180,920);
+        c.lineTo(-96,920);c.quadraticCurveTo(-118,290,9,0);c.fill();
+        for(const [angle,len] of [[-2.8,250],[-2.2,200],[-1.42,225],[-.83,290],[-.42,370],[.01,315],[.42,236],[.91,167],[1.84,195],[2.43,230]]){
+            c.save();c.rotate(angle);
+            c.fillStyle=random()>.5?'#092539':'#103447';
+            for(let j=0;j<58;j++){
+                const t=j/58,a=t*len,b=len*.46*t*t;
+                const f=(.6+random()*.5)*Math.sin(Math.PI*(.1+.89*t))*len*.24;
+                for(let side of [-1,1]){
+                    c.beginPath();c.moveTo(a,b-3);
+                    c.quadraticCurveTo(a+f*.42,b+side*f*.47,a+f*.75,b+side*f+f*.48);
+                    c.quadraticCurveTo(a+f*.35,b+side*f*.32,a+10,b+4);c.fill();
+                }
+            }
+            c.restore();
+        }
+        c.restore();
+    }
+    palm(.045*w,.104*h,s,1);palm(.963*w,.064*h,s*.8,-1);
+    for(let i=0;i<7;i++){
+        const x=w*(.1+random()*.15),y=h*(.205+random()*.09),r=(6+random()*12)*s;
+        c.strokeStyle='#422b47';c.lineWidth=1.6*s;c.beginPath();c.moveTo(x-r,y-r*.35);
+        c.quadraticCurveTo(x-r*.4,y-r*.5,x,y);c.quadraticCurveTo(x+r*.3,y-r*.7,x+r,y-r*.6);c.stroke();
+    }
+    for(let side of [0,1]){
+        c.save();c.translate(w*side,h);c.scale(side?-s:s,s);
+        for(let j=0;j<44;j++){
+            const x=random()*190,y=-random()*150-15;
+            c.fillStyle=['#0d5354','#0a4149','#082f3a'][Math.floor(j/15)];
+            c.beginPath();c.moveTo(0,10);c.quadraticCurveTo(x*.34,y*.87,x,y);
+            c.quadraticCurveTo(x*.35,y*.3,20,20);c.fill();
+        }
+        for(let j=0;j<3;j++){
+            c.save();c.translate(30+j*42,-46+Math.sin(j*2)*22);c.rotate(j);
+            for(let n=0;n<5;n++){
+                c.rotate(Math.PI*2/5);oval(0,-14,12,17,'#ff6964');oval(0,-7,5,10,'#ed4359');
+            }
+            oval(0,0,5,5,'#ffda78');c.restore();
+        }
+        c.restore();
+    }
+}
+paint();
+let timer;
+addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(paint,100)});
+for(let i=0;i<38;i++){
+    const star=document.createElement('i');
+    star.className='spark';
+    star.style.cssText='left:'+(10+Math.random()*7)+'%;top:'+(45+Math.random()*6)+'%;width:'+(3+Math.random()*14)+'px;animation-delay:-'+Math.random()*6+'s';
+    document.querySelector('.scene').appendChild(star);
+}
+</script>
+</body>
+</html>
